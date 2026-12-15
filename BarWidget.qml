@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -32,9 +33,9 @@ BarWidget {
   property real tapeCopyWidth: 0
 
   function colorForTrend(direction) {
-    if (direction === "up") return Color.accent
-    if (direction === "down") return Color.urgent
-    return bar ? bar.barForeground : Color.foreground
+    if (direction === "up") return Commons.Color.accent
+    if (direction === "down") return Commons.Color.urgent
+    return bar ? bar.barForeground : Commons.Color.foreground
   }
 
   function injectPanel() {
@@ -215,7 +216,7 @@ BarWidget {
                   anchors.verticalCenter: parent.verticalCenter
                   text: "   ·   "
                   textFormat: Text.PlainText
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: button.fontFamily
                   font.pixelSize: button.fontSize
                   renderType: Text.NativeRendering

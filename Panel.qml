@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -12,7 +13,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
   readonly property string fetchScript: Qt.resolvedUrl("bin/fetch.js")
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property var coins: Model.coinsFromSettings(settings)
   readonly property string activeWindow: Model.normalizeWindow(setting("window", Model.DEFAULT_WINDOW))
@@ -112,7 +113,7 @@ Panel {
   function addResult(result) { if (!result) return; root.persistSettings({ coins: Model.addCoin(root.coins, result) }); root.clearSearch(); root.adding = false }
   function removeCoinId(id) { root.persistSettings({ coins: Model.removeCoin(root.coins, id) }) }
   function pinPrimary(id) { root.persistSettings({ primary: id }) }
-  function trendColor(change) { var direction = Model.trend(change); if (direction === "up") return Color.accent; if (direction === "down") return Color.urgent; return Color.muted }
+  function trendColor(change) { var direction = Model.trend(change); if (direction === "up") return Commons.Color.accent; if (direction === "down") return Commons.Color.urgent; return Commons.Color.muted }
   Process {
     id: priceProc
     stdout: StdioCollector {
@@ -195,7 +196,7 @@ Panel {
             width: parent.width
             spacing: Style.spacing.xxs
             Text { text: "Pulse Watch"; color: root.contentForeground; font.family: root.contentFontFamily; font.pixelSize: Style.font.title; font.bold: true }
-            Text { text: root.tickerOn ? "All coins on the bar · hover to pause · T to toggle" : "RH coins on PulseChain · right-click bar to cycle"; color: Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
+            Text { text: root.tickerOn ? "All coins on the bar · hover to pause · T to toggle" : "RH coins on PulseChain · right-click bar to cycle"; color: Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
           }
           Item {
             width: parent.width
@@ -213,7 +214,7 @@ Panel {
                   implicitHeight: chipLabel.implicitHeight + Style.space(8)
                   radius: Style.cornerRadius
                   color: selected ? Style.selectedFill : (chipMouse.containsMouse ? Style.hoverFill : "transparent")
-                  Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: parent.selected ? root.contentForeground : Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall; font.bold: parent.selected }
+                  Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: parent.selected ? root.contentForeground : Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall; font.bold: parent.selected }
                   MouseArea { id: chipMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.setWindow(modelData.key) }
                 }
               }
@@ -227,13 +228,13 @@ Panel {
                 implicitHeight: tickerChipLabel.implicitHeight + Style.space(8)
                 radius: Style.cornerRadius
                 color: root.tickerOn ? Style.selectedFill : (tickerChipMouse.containsMouse ? Style.hoverFill : "transparent")
-                Text { id: tickerChipLabel; anchors.centerIn: parent; text: "ticker"; color: root.tickerOn || tickerChipMouse.containsMouse ? root.contentForeground : Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall; font.bold: root.tickerOn }
+                Text { id: tickerChipLabel; anchors.centerIn: parent; text: "ticker"; color: root.tickerOn || tickerChipMouse.containsMouse ? root.contentForeground : Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall; font.bold: root.tickerOn }
                 MouseArea { id: tickerChipMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleTicker() }
               }
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.adding ? "cancel" : "add coin"
-                color: addMouse.containsMouse || root.adding ? root.contentForeground : Color.muted
+                color: addMouse.containsMouse || root.adding ? root.contentForeground : Commons.Color.muted
                 font.family: root.contentFontFamily
                 font.pixelSize: Style.font.caption
                 MouseArea { id: addMouse; anchors.fill: parent; anchors.margins: -Style.space(6); hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.adding = !root.adding }
@@ -268,10 +269,10 @@ Panel {
                   Row {
                     spacing: Style.spacing.sm
                     Text { text: modelData.symbol; textFormat: Text.PlainText; color: root.contentForeground; font.family: root.contentFontFamily; font.pixelSize: Style.font.title; font.bold: true }
-                    Text { visible: coinRow.isPrimary; anchors.verticalCenter: parent.verticalCenter; text: "bar"; color: Color.accent; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
+                    Text { visible: coinRow.isPrimary; anchors.verticalCenter: parent.verticalCenter; text: "bar"; color: Commons.Color.accent; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
                   }
-                  Text { width: parent.width; elide: Text.ElideRight; text: modelData.name; textFormat: Text.PlainText; color: Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
-                  Text { width: parent.width; elide: Text.ElideRight; text: modelData.originLabel || ""; textFormat: Text.PlainText; color: Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption; opacity: 0.8 }
+                  Text { width: parent.width; elide: Text.ElideRight; text: modelData.name; textFormat: Text.PlainText; color: Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
+                  Text { width: parent.width; elide: Text.ElideRight; text: modelData.originLabel || ""; textFormat: Text.PlainText; color: Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption; opacity: 0.8 }
                 }
                 Column {
                   id: priceBlock
@@ -285,13 +286,13 @@ Panel {
                   anchors.verticalCenter: parent.verticalCenter
                   width: Style.space(18)
                   height: removeGlyph.implicitHeight
-                  Text { id: removeGlyph; anchors.centerIn: parent; text: "✕"; opacity: coinRow.active ? 1 : 0; color: removeMouse.containsMouse ? Color.urgent : Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
+                  Text { id: removeGlyph; anchors.centerIn: parent; text: "✕"; opacity: coinRow.active ? 1 : 0; color: removeMouse.containsMouse ? Commons.Color.urgent : Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
                   MouseArea { id: removeMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.removeCoinId(modelData.id) }
                 }
               }
             }
           }
-          Text { width: priceColumn.width; visible: root.coins.length === 0; horizontalAlignment: Text.AlignHCenter; text: "No coins — press Return to add HEX, PLS, PLSX…"; color: Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { width: priceColumn.width; visible: root.coins.length === 0; horizontalAlignment: Text.AlignHCenter; text: "No coins — press Return to add HEX, PLS, PLSX…"; color: Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
           PanelSeparator {}
           Column {
             width: priceColumn.width
@@ -318,16 +319,16 @@ Panel {
                 radius: Style.cornerRadius
                 color: resultMouse.containsMouse ? Style.hoverFill : "transparent"
                 Text { id: resultLabel; anchors.left: parent.left; anchors.leftMargin: Style.space(6); anchors.right: resultSymbol.left; anchors.rightMargin: Style.spacing.controlGap; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: modelData.name; textFormat: Text.PlainText; color: root.contentForeground; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
-                Text { id: resultSymbol; anchors.right: parent.right; anchors.rightMargin: Style.space(6); anchors.verticalCenter: parent.verticalCenter; text: modelData.symbol; textFormat: Text.PlainText; color: Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
+                Text { id: resultSymbol; anchors.right: parent.right; anchors.rightMargin: Style.space(6); anchors.verticalCenter: parent.verticalCenter; text: modelData.symbol; textFormat: Text.PlainText; color: Commons.Color.muted; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
                 MouseArea { id: resultMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.addResult(modelData) }
               }
             }
-            Text { width: parent.width; visible: root.searchError !== ""; text: root.searchError; color: Color.urgent; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
+            Text { width: parent.width; visible: root.searchError !== ""; text: root.searchError; color: Commons.Color.urgent; font.family: root.contentFontFamily; font.pixelSize: Style.font.caption }
           }
           Text {
             width: priceColumn.width
             horizontalAlignment: Text.AlignHCenter
-            color: root.errorText !== "" ? Color.urgent : Color.muted
+            color: root.errorText !== "" ? Commons.Color.urgent : Commons.Color.muted
             font.family: root.contentFontFamily
             font.pixelSize: Style.font.caption
             text: {

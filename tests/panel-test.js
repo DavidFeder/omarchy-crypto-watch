@@ -48,4 +48,16 @@ assert.ok(/\bsearchIssued\b/.test(panel))
 assert.ok(/\brefreshQueued\b/.test(panel))
 assert.ok(!/payload\.status/.test(fs.readFileSync(path.join(__dirname, "../Model.js"), "utf8")))
 
+assert.ok(/^import qs\.Commons as Commons$/m.test(panel), "Panel.qml must import qs.Commons as Commons")
+assert.ok(/^import qs\.Commons as Commons$/m.test(bar), "BarWidget.qml must import qs.Commons as Commons")
+function bareColorLines(source) {
+  return source.split("\n")
+    .map((line, i) => ({ line: i + 1, text: line.trim() }))
+    .filter(({ text }) => /(^|[^\w.])Color\./.test(text))
+}
+for (const [name, source] of [["Panel.qml", panel], ["BarWidget.qml", bar]]) {
+  const found = bareColorLines(source)
+  assert.deepStrictEqual(found, [], name + " bare Color (Qt 6.12):\n" + found.map((l) => l.line + ": " + l.text).join("\n"))
+}
+
 console.log("panel-test: ok")
